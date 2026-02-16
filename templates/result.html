@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - DeepFake Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Analysis Results</h1>
+            <p class="tagline">DeepFake Detection Report</p>
+        </header>
+
+        <main>
+            <div class="results-container">
+                <div class="result-card">
+                    <h2>Verdict</h2>
+                    <div class="verdict {{ 'authentic' if results.authenticity_score > 70 else 'suspicious' }}">
+                        {{ results.verdict }}
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h2>Authenticity Score</h2>
+                    <div class="score-container">
+                        <div class="score-circle">
+                            <span class="score-value">{{ results.authenticity_score }}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ results.authenticity_score }}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h2>Forensic Details</h2>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Faces Detected:</span>
+                            <span class="detail-value">{{ results.faces_detected }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Image Quality Score:</span>
+                            <span class="detail-value">{{ results.blur_score }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Resolution:</span>
+                            <span class="detail-value">{{ results.resolution }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">File Analyzed:</span>
+                            <span class="detail-value">{{ filename }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h2>Analysis Summary</h2>
+                    <div class="summary">
+                        {% if results.authenticity_score > 70 %}
+                        <p>✅ The image appears to be <strong>authentic</strong>. No significant signs of manipulation were detected.</p>
+                        <p>The facial features and image quality metrics fall within normal parameters.</p>
+                        {% else %}
+                        <p>⚠️ The image shows <strong>potential signs of manipulation</strong>.</p>
+                        <p>Irregularities detected in facial features, artifacts, or image quality metrics.</p>
+                        <p><em>Further investigation recommended.</em></p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/" class="btn-primary">Analyze Another File</a>
+                    <button onclick="window.print()" class="btn-secondary">Print Report</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with AI & Machine Learning | © 2026 DeepFake Detection System</p>
+        </footer>
+    </div>
+</body>
+</html>
